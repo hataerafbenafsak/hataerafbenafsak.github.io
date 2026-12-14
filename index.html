@@ -525,7 +525,8 @@
     localStorage.setItem("bookDiscount", discount);
   }
   document.getElementById("discountPct").textContent = discount + "%";
-  var waMsg = encodeURIComponent("عايز كتاب «هتعرف بنفسك»، وخصم " + discount + "%");
+  var discountCode = discount === 20 ? "R9QX" : "B7K4";
+  var waMsg = encodeURIComponent("عايز كتاب «هتعرف بنفسك»، وخصم " + discount + "% — كود: " + discountCode);
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
     a.href = "https://wa.me/201118513004?text=" + waMsg;
   });
