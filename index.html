@@ -348,7 +348,7 @@
     </div>
     <div>
       <h3 data-i18n="payH">الدفع</h3>
-      <div class="pay-line"><span data-i18n="amountK">المبلغ</span><b data-i18n="amountV">200 جنيه</b></div>
+      <div class="pay-line"><span data-i18n="amountK">المبلغ بعد خصمك</span><b id="amountVal">180 جنيه</b></div>
       <div class="pay-line"><span data-i18n="methodK">الطريقة</span><b data-i18n="methodV">تحويل على محفظة اتصالات كاش</b></div>
       <p class="pay-note" data-i18n="payNote">رقم التحويل بيتبعتلك على واتساب بعد ما تكلمني، وابعت سكرين شوت التحويل في نفس المحادثة.</p>
       <div class="warn" data-i18n="warn">الدفع بتحويل محفظة اتصالات كاش بس، مفيش فيزا ولا تحويل بنكي. ابعت سكرين شوت التحويل على واتساب، والملف هيوصلك بعد تأكيد التحويل.</div>
@@ -426,7 +426,7 @@
       step2: "<strong>حوّل المبلغ</strong> على محفظة اتصالات كاش، وابعت سكرين شوت التحويل في نفس المحادثة.",
       step3: "<strong>استلم الملف.</strong> الـ PDF هيتبعتلك في نفس المحادثة بعد تأكيد التحويل.",
       payH: "الدفع",
-      amountK: "المبلغ", amountV: "200 جنيه",
+      amountK: "المبلغ بعد خصمك",
       methodK: "الطريقة", methodV: "تحويل على محفظة اتصالات كاش",
       payNote: "رقم التحويل بيتبعتلك على واتساب بعد ما تكلمني، وابعت سكرين شوت التحويل في نفس المحادثة.",
       warn: "الدفع بتحويل محفظة اتصالات كاش بس، مفيش فيزا ولا تحويل بنكي. ابعت سكرين شوت التحويل على واتساب، والملف هيوصلك بعد تأكيد التحويل.",
@@ -477,7 +477,7 @@
       step2: "<strong>Transfer the amount</strong> to an Etisalat Cash wallet, and send a screenshot of the transfer in the same conversation.",
       step3: "<strong>Receive the file.</strong> The PDF will be sent to you in the same conversation after the transfer is confirmed.",
       payH: "Payment",
-      amountK: "Amount", amountV: "200 EGP",
+      amountK: "Amount after your discount",
       methodK: "Method", methodV: "Transfer to an Etisalat Cash wallet",
       payNote: "The transfer number is sent to you on WhatsApp after you message me; send the transfer screenshot in the same conversation.",
       warn: "Payment by Etisalat Cash wallet transfer only — no Visa and no bank transfer. Send the transfer screenshot on WhatsApp, and the file arrives after the transfer is confirmed.",
@@ -508,6 +508,7 @@
       if (I18N[next][key] !== undefined) el.innerHTML = I18N[next][key];
     });
     document.getElementById("langToggle").textContent = next === "ar" ? "English" : "عربي";
+    if (typeof updateAmount === "function") updateAmount();
   }
   document.getElementById("langToggle").addEventListener("click", function(){
     setLang(lang === "ar" ? "en" : "ar");
@@ -525,6 +526,11 @@
     localStorage.setItem("bookDiscount", discount);
   }
   document.getElementById("discountPct").textContent = discount + "%";
+  function updateAmount(){
+    var price = discount === 20 ? 160 : 180;
+    document.getElementById("amountVal").textContent = lang === "ar" ? price + " جنيه" : price + " EGP";
+  }
+  updateAmount();
   var discountCode = discount === 20 ? "R9QX" : "B7K4";
   var waMsg = encodeURIComponent("عايز كتاب «هتعرف بنفسك»، وخصم " + discount + "% — كود: " + discountCode);
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
