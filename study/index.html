@@ -21,6 +21,19 @@ nav button{flex:1;min-width:92px;background:none;border:none;font-family:inherit
 nav button.active{color:var(--accent);border-bottom-color:var(--accent)}
 main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
 .tab{display:none}.tab.show{display:block}
+.unitbar{position:sticky;top:52px;z-index:9;background:var(--bg);padding:10px 0 12px;margin:0 0 6px}
+.unitbar .unitlabel{font-weight:900;font-size:15px;color:var(--muted);margin:0 2px 8px}
+.unitgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.unitbtn{font-family:inherit;text-align:center;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:14px;padding:10px 8px;cursor:pointer;min-height:62px;box-shadow:var(--shadow);line-height:1.55}
+.unitbtn b{display:block;font-size:16.5px;font-weight:900}
+.unitbtn span{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.unitbtn.active{border-color:var(--accent);background:var(--quote)}
+.unitbtn.active b{color:var(--accent)}
+.unitsection{display:none}
+.unitsection.show{display:block}
+.unitnav{display:flex;gap:8px;margin:4px 0 18px}
+.unitnav button{flex:1;font-family:inherit;font-weight:800;font-size:15.5px;border:none;border-radius:999px;background:var(--accent);color:#fff;padding:12px 10px;cursor:pointer;min-height:52px;line-height:1.6}
+.unitnav button:disabled{background:var(--border);color:var(--muted);cursor:default}
 section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 18px 10px;margin:0 0 18px;box-shadow:var(--shadow)}
 h2{color:var(--accent);font-size:22px;line-height:1.6;margin:4px 0 12px;border-bottom:3px solid var(--accent2);padding-bottom:8px}
 h3{font-size:19px;margin:22px 0 6px;color:var(--text)}
@@ -101,8 +114,18 @@ footer{text-align:center;padding:34px 16px 44px}
 
 <div id="tab-explain" class="tab show">
 <div class="warn"><b>قبل ما نبدأ — خريطة الملف اللي معاك:</b> الملف 47 صفحة، وصفحة الغلاف مكتوب عليها «الوحدة الأولى» إعداد أ.د. إيمان محمد محمود عطاالله، لكن المحتوى نفسه فيه <b>أربع وحدات</b>: الأولى عن ماهية النظرية والنماذج المهنية، والتانية عن نظريات التبادل والتفاعل والقوة، والتالتة عن شيرارد وروثمان والعمل مع مجتمع المنظمة، والرابعة عن المدافعة الإلكترونية والتمكين. في عناوين مذكورة في الفهرس لكن شرحها مش موجود في الملف أصلًا: <b>نظرية الدور</b>، و<b>نماذج حديثة في تنظيم المجتمع</b>، و<b>نماذج لبناء قدرات المنظمات</b>، وكمان أول مداخل المناطق العشوائية غير التمكين مش موجودة. دي مش من عندي، دي فجوات في الملف نفسه — لو الدكتورة شرحتها في المحاضرة راجعها من كشكولك. الشرح اللي تحت ده بيغطي كل اللي في الملف فعلًا.</div>
+<div class="unitbar" id="unitbar">
+<div class="unitlabel">اختار الوحدة اللي عايز تذاكرها:</div>
+<div class="unitgrid">
+<button class="unitbtn" id="unitbtn-1" onclick="showUnit(1,true)"><b>الوحدة الأولى</b><span>ماهية النظرية والنماذج المهنية</span></button>
+<button class="unitbtn" id="unitbtn-2" onclick="showUnit(2,true)"><b>الوحدة الثانية</b><span>التبادل والتفاعل والقوة والدور</span></button>
+<button class="unitbtn" id="unitbtn-3" onclick="showUnit(3,true)"><b>الوحدة الثالثة</b><span>نماذج تنظيم المجتمع</span></button>
+<button class="unitbtn" id="unitbtn-4" onclick="showUnit(4,true)"><b>الوحدة الرابعة</b><span>المدافعة الإلكترونية والتمكين</span></button>
+</div>
+</div>
 
-<section id="u1"><h2>الوحدة الأولى: ماهية النظرية العلمية والنماذج المهنية</h2>
+
+<section id="u1" class="unitsection"><h2>الوحدة الأولى: ماهية النظرية العلمية والنماذج المهنية</h2>
 <h3>المبحث الأول: ماهية النظرية العلمية</h3>
 <p>يعني إيه نظرية؟ ببساطة: النظرية هي أكتر مفهوم بيتداول في الممارسة المهنية والبحث العلمي، وهي <b>المعيار اللي بنقيس بيه تقدم أي مهنة</b> وارتباطها بالمنهج العلمي. يعني مهنة عندها نظريات قوية = مهنة ناضجة وعلمية. وبيساعدك تفتكرها إن تعريفها الأساسي بيتكلم عن «تفكير منتظم» بيشرح اللي بنشوفه حوالينا.</p>
 <div class="quote"><b>تعريف النظرية:</b> «هي بنية التفكير المنتظم الذي يتصوره الخيال البشري ضمن نطاق واسع، وتشمل مجموعة من القوانين التجريبية التي تنظم الأشياء والأحداث الملاحظة والمفترضة وتشرحها عقلانيًا وعلميًا».</div>
@@ -179,7 +202,7 @@ footer{text-align:center;padding:34px 16px 44px}
 </ol>
 </section>
 
-<section id="u2"><h2>الوحدة الثانية: نظريات التبادل والتفاعل والقوة والدور</h2>
+<section id="u2" class="unitsection"><h2>الوحدة الثانية: نظريات التبادل والتفاعل والقوة والدور</h2>
 <p>الوحدة دي فيها أربع مباحث في الفهرس: التبادل، التفاعل، القوة، الدور — لكن <b>نظرية الدور عنوان بس من غير شرح في الملف</b>. خلي بالك منها لو اتشرحت في المحاضرة.</p>
 
 <h3>نظرية التبادل</h3>
@@ -279,7 +302,7 @@ footer{text-align:center;padding:34px 16px 44px}
 </ol>
 </section>
 
-<section id="u3"><h2>الوحدة الثالثة: نماذج تنظيم المجتمع</h2>
+<section id="u3" class="unitsection"><h2>الوحدة الثالثة: نماذج تنظيم المجتمع</h2>
 <h3>المبحث الأول: نظرية توماس شيرارد متوسطة المدى</h3>
 <p>شيرارد درس المنظمات العاملة بطريقة تنظيم المجتمع وحلل أنشطتها وديناميكيتها وعلاقاتها، وقدم فرضًا علميًا مبنيًا على النظريات والدراسات التحليلية. بحثه اتقدم في مؤتمر <b>أتلانتيك سيتي بنيوجرسي 21–23 مايو 1965</b> بمناسبة العيد العاشر للجمعية القومية للأخصائيين الاجتماعيين، وكان جزء من مشروع تطوير منهج لتنظيم المجتمع مقره <b>مدرسة إدارة الخدمات الاجتماعية بجامعة شيكاغو</b>. الترجمة لأ.د. وفاء هانم محمد مصطفى الصادي.</p>
 <p>دراسة ممارسة تنظيم المجتمع عند شيرارد بطريقتين: <b>دراسة تجريبية</b> للتنظيمات العاملة محليًا لاستخلاص المنظمات المسئولة وواجبات الأفراد، و<b>محاولة تنمية وتحسين إطار العمل نظريًا ومفاهيميًا</b> استنادًا للعلوم والبحوث.</p>
@@ -375,7 +398,7 @@ footer{text-align:center;padding:34px 16px 44px}
 <p>تأثير الأخصائي الاجتماعي بيتزايد في <b>المرحلتين الأولى والثانية</b> بتغذية متخذي القرارات بحصيلة مدروسة من الخيارات.</p>
 </section>
 
-<section id="u4"><h2>الوحدة الرابعة: المدافعة الإلكترونية والتمكين</h2>
+<section id="u4" class="unitsection"><h2>الوحدة الرابعة: المدافعة الإلكترونية والتمكين</h2>
 <h3>المبحث الأول: نموذج المدافعة الإلكترونية</h3>
 <p>إعداد <b>مبروكة محمود محمد عليق</b>. خلي بالك: ترقيم أقسام الشرح في الملف ناقص (أولًا وثالثًا ورابعًا وسادسًا وسابعًا مش موجودين)، الموجود هو التعريف والأهمية والأساليب والمراحل.</p>
 <div class="quote"><b>المدافعة الإلكترونية:</b> «مجموعة من الأساليب والأدوات التكنولوجية والمهارات والمعارف تعمل على نشر ونقل ومعالجة المعلومات».</div>
@@ -430,6 +453,10 @@ footer{text-align:center;padding:34px 16px 44px}
 <p><b>ستيفن شاردلو Steven Shardlow</b> حدد عناصر التمكين في: امتداد قدرة الإنسان لاتخاذ قرارات ذات فاعلية، وسيطرة الأفراد والأسر والجماعات والمجتمعات على ظروفهم، وتمكين المواطنين من استعادة قوتهم التي ضعفت. والغاية إن المهمشين والضعفاء يتحولوا لأناس مؤثرين وفاعلين بما يؤدي لتحقيق <b>التنمية المستدامة</b>.</p>
 </section>
 
+<div class="unitnav">
+<button id="unitPrev" onclick="stepUnit(-1)"></button>
+<button id="unitNext" onclick="stepUnit(1)"></button>
+</div>
 </div>
 
 <div id="tab-questions" class="tab">
@@ -490,6 +517,26 @@ function showTab(name){
   });
   window.scrollTo(0,0);
 }
+const unitNames=["الوحدة الأولى","الوحدة الثانية","الوحدة الثالثة","الوحدة الرابعة"];
+let curUnit=1;
+function showUnit(n,scroll){
+  curUnit=Math.min(4,Math.max(1,n));
+  for(let i=1;i<=4;i++){
+    document.getElementById("u"+i).classList.toggle("show",i===curUnit);
+    document.getElementById("unitbtn-"+i).classList.toggle("active",i===curUnit);
+  }
+  const prev=document.getElementById("unitPrev");
+  const next=document.getElementById("unitNext");
+  prev.disabled=curUnit===1;
+  next.disabled=curUnit===4;
+  prev.textContent=curUnit===1?"دي أول وحدة":"السابق: "+unitNames[curUnit-2];
+  next.textContent=curUnit===4?"دي آخر وحدة":"التالي: "+unitNames[curUnit];
+  if(scroll){
+    const bar=document.getElementById("unitbar");
+    window.scrollTo(0,bar.getBoundingClientRect().top+window.scrollY-58);
+  }
+}
+function stepUnit(d){showUnit(curUnit+d,true)}
 function toggleDark(){
   document.body.classList.toggle("dark");
   const dark=document.body.classList.contains("dark");
@@ -582,6 +629,7 @@ function nextCard(){cardPos=(cardPos+1)%CARDS.length;paintCard()}
 function prevCard(){cardPos=(cardPos-1+CARDS.length)%CARDS.length;paintCard()}
 function shuffleCards(){shuffleArr(cardOrder);cardPos=0;paintCard()}
 paintCard();
+showUnit(1,false);
 </script>
 </body>
 </html>
